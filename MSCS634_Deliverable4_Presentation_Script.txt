@@ -1,0 +1,25 @@
+MSCS 634 FINAL PROJECT — VIDEO SCRIPT (approximately 5–7 minutes; adjust speaking pace)
+
+SLIDE 1 — INTRODUCTION (~35 seconds)
+Hello. I am Bharath Kumar Origanti. This presentation summarizes my MSCS 634 retail data-mining project. Across four deliverables, I examined retail transactions using exploratory analysis, regression, classification, clustering, and association rules. My focus is on what the data can reliably tell us, and what it cannot.
+
+SLIDE 2 — DATASET AND QUALITY (~45 seconds)
+The dataset contains 1,200 transaction records and 11 attributes including region, category, product, quantity, price, discount, channel, payment type and revenue. The prior notebook verified no missing values and no duplicate transaction IDs. There were 623 Online transactions and 577 In-Store transactions. The source is a carried-forward course file, so I do not claim independent external provenance.
+
+SLIDE 3 — PREPARATION AND REGRESSION (~55 seconds)
+I checked data types, parsed dates, inspected missing data, and used training-only preprocessing. The consolidated notebook compares Ridge regression and Random Forest regression for recorded transaction revenue. Revenue is closely related to quantity, price and discount, so a high regression score would largely reflect accounting arithmetic, not demand prediction. [After running notebook: add your own measured MAE, RMSE and R-squared here.] I have not invented those measurements.
+
+SLIDE 4 — CLASSIFICATION RESULTS (~55 seconds)
+Next, I tested whether these transaction characteristics predict Online versus In-Store purchases. Logistic regression achieved an F1 score of .563, an untuned decision tree .556, and a tuned tree .538. The baseline accuracy was .520; ROC-AUC results were near chance for several models. This is an important result: hyperparameter tuning did not automatically improve held-out F1, and the model is not strong enough to justify automated channel targeting.
+
+SLIDE 5 — CLUSTERING (~45 seconds)
+For clustering, I standardized quantity, unit price, discount and revenue and compared K-Means solutions. Two clusters were selected, with silhouette score .313. One had median revenue around $615.85, while the other had median revenue $150.92. These groups are purchase-value segments of transactions, not customer personalities, because customer identifiers are absent.
+
+SLIDE 6 — ASSOCIATION RULES (~50 seconds)
+For association analysis, the prior phase found 27 qualifying rules. One example associates Home-category in-store transactions with Cash payments. Importantly, each row represents one product transaction. These are relationships among recorded transaction attributes, not claims that multiple products were bought together. Also, association does not prove causation.
+
+SLIDE 7 — RECOMMENDATIONS AND ETHICS (~60 seconds)
+I recommend testing marketing hypotheses against a separate sample before introducing new strategies. I would use transaction-value segments for high-level comparisons, improve source-documentation, and collect appropriately consented basket IDs if co-purchase studies become important. Ethical safeguards include data minimization, regional representativeness checks, careful access control and transparent reporting of model limitations.
+
+SLIDE 8 — CONCLUSION (~45 seconds)
+The project demonstrates that mining real data does not always yield a strong predictive model. Transaction clustering and descriptive association patterns are useful for exploration, but channel classification was only marginally informative. My main learning is to validate results carefully, report uncertainty and limitations, and use data mining to generate testable business decisions rather than unsupported claims. Thank you.
